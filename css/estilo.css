@@ -354,3 +354,26 @@ a { color: inherit; }
 
 /* o selo giratório só cabe ao lado do nome em telas largas */
 @media (max-width: 1400px) { .selo { display: none; } }
+
+/* ===== celular ===== */
+/* nada (halo, números gigantes, cartões tortos) pode empurrar a página pro lado */
+html, body { overflow-x: clip; }
+@media (max-width: 600px) {
+  .menu { top: 10px; padding: 5px 6px; max-width: calc(100vw - 16px); }
+  .menu a { padding: 6px 7px; font-size: 13px; }
+  .menu-idioma { width: 30px; height: 30px; font-size: 11px; flex: none; }
+  .mundo-num { left: 0; }
+  /* galeria em 2 colunas, como app de arte */
+  .mural { columns: 2; column-gap: 12px; }
+  .obra { margin-bottom: 14px; }
+  .obra figcaption { padding: 6px 2px 0; padding-right: 26px; }
+  .obra figcaption b { font-size: 14px; line-height: 1.15; }
+  .obra figcaption small { font-size: 9px; }
+  .obra.destaque::after { font-size: 16px; top: -10px; right: -4px; padding: 0 8px; }
+  .obra { padding: 8px 8px 10px; }
+}
+@media (max-width: 900px) {
+  /* livro empilhado: a fita de marcador vai pra borda direita, sem passar por cima do texto */
+  .livro-fita { left: auto; right: 26px; margin-left: 0; height: 120px; }
+  .pagina h2 { font-size: 38px; }
+}
